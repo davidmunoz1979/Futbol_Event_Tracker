@@ -1,0 +1,133 @@
+
+:root {
+  --blue: #0055aa;
+  --btn: #004080;
+  --btn-hover: #0055cc;
+  --bg: #f5f7fb;
+  --card: #ffffff;
+}
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: #0d1b2a;
+  font-size: 1.05rem;
+  overflow: hidden;
+}
+.title-bar {
+  background: var(--blue);
+  color: #fff;
+  padding: 10px 20px;
+}
+.title-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.title-content h1 {
+  flex: 1;
+  text-align: center;
+  margin: 0;
+  font-size: 28px;
+}
+#club-logo { width:80px; height:80px; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.25); object-fit:contain; background:transparent; }
+.logo-upload {
+  display: flex;
+  align-items: center;
+}
+.logo-button {
+  background: #003366;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.logo-button:hover {
+  background: #0055cc;
+}
+.top-panel {
+  text-align: center;
+  padding: 10px 0;
+}
+.timer {
+  font-size: 60px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.controls button {
+  background: var(--btn);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+  min-width: 140px;
+}
+.controls button:hover { background: var(--btn-hover); }
+.status { color: #555; font-style: italic; margin-top: 4px; }
+.main-panel {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+  height: calc(100vh - 260px);
+  padding: 0 20px;
+}
+.field-container {
+  flex: 0 0 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#field-img {
+  width: 90%;
+  max-width: 1000px;
+  max-height: 600px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  cursor: crosshair;
+  background: #e8ebef;
+  object-fit: contain;
+}
+.side-panel {
+  flex: 0 0 40%;
+  background: var(--card);
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  height: 90%;
+  overflow-y: auto;
+}
+.players-section, .events-section { margin-bottom: 20px; }
+.players-section input[type="file"] { display: block; margin-bottom: 8px; }
+.players-section select, .events-section select {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+.player-status { font-size: 0.9rem; color: green; font-style: italic; }
+.event-controls {
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px;
+}
+.event-controls button {
+  background: var(--btn); color: #fff; border: none; border-radius: 6px;
+  padding: 8px 12px; font-weight: 700; cursor: pointer; transition: background 0.2s;
+}
+.event-controls button:hover { background: var(--btn-hover); }
+#eventList {
+  list-style: none; padding-left: 0; margin: 0; max-height: 300px; overflow-y: auto;
+}
+#eventList li { padding: 6px 0; border-bottom: 1px dashed #ccc; }

@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de eventos del partido</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="title-bar">
+    <div class="title-content">
+      <img id="club-logo" src="logo.png" alt="Escudo del club">
+      <h1>REGISTRO DE EVENTOS DEL PARTIDO</h1>
+      <div class="logo-upload">
+        <label for="logoFile" class="logo-button">📁 Cambiar escudo</label>
+        <input type="file" id="logoFile" accept=".png,.jpg,.jpeg" hidden>
+      </div>
+    </div>
+  </header>
+
+  <section class="top-panel">
+    <div class="timer" id="timer">00:00</div>
+    <div class="controls">
+      <button onclick="startFirstHalf()">Inicio 1º Parte</button>
+      <button onclick="pauseCurrent()">Pausar</button>
+      <button onclick="continueCurrent()">Continuar</button>
+      <button onclick="endFirstHalf()">Finalizar 1º Parte</button>
+      <button onclick="startSecondHalf()">Inicio 2º Parte</button>
+      <button onclick="pauseCurrent()">Pausar 2º Parte</button>
+      <button onclick="continueCurrent()">Continuar 2º Parte</button>
+      <button onclick="endSecondHalf()">Finalizar 2º Parte</button>
+      <button onclick="restartMatch()">Reiniciar Partido</button>
+      <button onclick="newMatch()">Nuevo Partido</button>
+    </div>
+    <p id="status" class="status">Listo para iniciar el partido</p>
+  </section>
+
+  <main class="main-panel">
+    <div class="field-container">
+      <img id="field-img" src="cancha.png" alt="Cancha" onclick="recordEvent(event)">
+    </div>
+    <div class="side-panel">
+      <section class="players-section">
+        <h3>Jugadores</h3>
+        <input type="file" id="playerFile" accept=".csv,.xlsx,.xls">
+        <select id="player">
+          <option value="">Seleccione jugador</option>
+        </select>
+        <p id="player-status" class="player-status"></p>
+      </section>
+
+      <section class="events-section">
+        <h3>Eventos</h3>
+        <div class="event-controls">
+          <label for="event">Tipo:</label>
+          <select id="event">
+            <option value="Pérdida">Pérdida</option>
+            <option value="Recuperación">Recuperación</option>
+            <option value="Tiro fuera">Tiro fuera</option>
+            <option value="Tiro a puerta">Tiro a puerta</option>
+            <option value="Gol">Gol</option>
+            <option value="Asistencia">Asistencia</option>
+            <option value="Córner a favor">Córner a favor</option>
+            <option value="Córner en contra">Córner en contra</option>
+            <option value="Falta cometida">Falta cometida</option>
+            <option value="Falta recibida">Falta recibida</option>
+            <option value="Ocasión de gol">Ocasión de gol</option>
+    </select>
+          <button onclick="exportToCSV()">Exportar CSV</button>
+        </div>
+        <ul id="eventList"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
